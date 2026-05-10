@@ -94,16 +94,11 @@ shot-classification-system/
 
 # Setup Instructions
 
-## 1️⃣ Clone Repository
-
-
+## Clone Repository
 git clone https://github.com/yourusername/shot-classification-system.git
 cd shot-classification-system
 
-
--
-
-## 2️⃣ Create Virtual Environment
+## Create Virtual Environment
 
 ### Windows
 python -m venv myenv
@@ -128,14 +123,11 @@ pip freeze > requirements.txt
 Place the input video inside:
 
 data/raw_videos/
-
-
 Example:
-
 
 data/raw_videos/input_sample_video.mp4
 
-# ▶️ Run the Project
+# Run the Project
 python main.py
 
 # Outputs Generated
@@ -155,9 +147,7 @@ Example CSV Output:
 | 58 | 2.32 | 6 | Serve/Smash |
 | 162 | 6.48 | 2 | Backhand |
 
-
-
-# 🧠 Methodology / Approach
+#  Methodology / Approach
 
 The project follows a modular Computer Vision pipeline architecture.Pretrained YOLOv8 Medium model (yolov8m.pt) from Ultralytics was used for object detection.
 
@@ -166,8 +156,6 @@ The project follows a modular Computer Vision pipeline architecture.Pretrained Y
 The input gameplay video is processed frame-by-frame using OpenCV.
 
 Frame resizing and optimization techniques are applied to improve performance.
-
-
 
 ## Step 2 — Object Detection
 
@@ -178,8 +166,6 @@ YOLOv8 is used to detect:
 
 Detections are filtered using confidence thresholds to reduce false positives.
 
-
-
 ## Step 3 — Player Tracking
 
 DeepSORT tracking is implemented to maintain consistent player IDs across frames.
@@ -189,8 +175,6 @@ This allows the system to:
 - Associate shots with players
 - Maintain identity consistency
 
-
-
 ## Step 4 — Ball Tracking
 
 Ball positions are extracted from YOLO detections.
@@ -199,8 +183,6 @@ A trajectory history buffer is maintained to visualize:
 - Ball movement
 - Shot direction
 - Ball path patterns
-
-
 
 ## Step 5 — Shot Classification
 
@@ -215,8 +197,6 @@ The system currently identifies:
 - Backhand
 - Serve / Smash
 
-
-
 ## Step 6 — Analytics Generation
 
 Detected shots are exported into structured CSV format containing:
@@ -225,16 +205,13 @@ Detected shots are exported into structured CSV format containing:
 - Player ID
 - Shot Type
 
-
-
-# 📊 Challenges Faced
+# Challenges Faced
 
 During development several practical challenges were encountered:
 
 ## Ball Detection Difficulty
 
 The ball is very small and moves extremely fast, making detection inconsistent in some frames.
-
 
 ## False Player Detections
 
@@ -254,8 +231,7 @@ OpenCV codec compatibility issues initially caused corrupted output videos.
 
 This was resolved using proper frame resizing and codec configuration.
 
-
-# 🔮 Future Improvements
+#  Future Improvements
 
 Given more time and resources, the following improvements could significantly enhance the system:
 
@@ -281,7 +257,6 @@ Focused on building practical AI systems combining:
 - Backend Engineering
 - Real-world AI Applications
 
----
 
 # Final Note
 
