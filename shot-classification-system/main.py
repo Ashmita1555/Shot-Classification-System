@@ -21,7 +21,7 @@ def main():
     cap = cv2.VideoCapture(VIDEO_INPUT_PATH)
 
     if not cap.isOpened():
-        print("❌ Video not opening")
+        print(" Video not opening")
         return
 
     fps = cap.get(cv2.CAP_PROP_FPS)
@@ -58,7 +58,7 @@ def main():
         # BALL TRACKING
         ball_pos = ball_tracker.update(detections)
 
-        # EVENT DETECTION (🔥 KEY UPGRADE)
+        # EVENT DETECTION ( KEY UPGRADE)
         is_hit = event_detector.detect_hit(ball_pos)
 
         if is_hit:
@@ -94,7 +94,7 @@ def main():
 
     logger.save()
 
-    print("✅ DONE. CSV saved at:", CSV_OUTPUT_PATH)
+    print(" DONE. CSV saved at:", CSV_OUTPUT_PATH)
 
 
 if __name__ == "__main__":
