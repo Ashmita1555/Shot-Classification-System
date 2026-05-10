@@ -1,0 +1,296 @@
+# Padel Game Analytics — Shot Classification System
+
+A Computer Vision based analytics system developed for the Layman AI Internship Assignment.
+
+This project analyzes padel gameplay footage and performs:
+- Player Detection & Tracking
+- Ball Tracking
+- Shot Classification
+- Match Analytics
+- CSV Output Generation
+- Video Visualization
+
+The system is designed as a real-world prototype demonstrating practical AI engineering using OpenCV, YOLO, DeepSORT, and Python.
+
+
+
+# Project Objective
+
+The goal of this project is to build a simplified sports analytics pipeline capable of analyzing padel gameplay footage and identifying different shot types such as:
+
+- Forehand
+- Backhand
+- Serve / Smash
+
+The system also tracks players and ball movement and exports predictions into structured CSV format.
+
+
+
+# Features
+
+## Core Features
+
+- Detect players using YOLOv8
+- Track players using DeepSORT
+- Detect and track ball trajectory
+- Classify multiple shot types
+- Generate shot analytics CSV
+- Process full gameplay videos
+- Visualize detections and tracking on output video
+
+
+
+## Bonus Features Implemented
+
+- Ball trajectory visualization
+- Real-time player ID tracking
+- Output visualization overlays
+- Structured CSV output generation
+- Modular and scalable project architecture
+
+
+
+# Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core Development |
+| OpenCV | Video Processing |
+| YOLOv8 | Object Detection |
+| DeepSORT | Player Tracking |
+| NumPy | Numerical Operations |
+| Pandas | CSV Analytics |
+| Ultralytics | YOLO Framework |
+
+
+
+# Project Structure
+
+
+shot-classification-system/
+│
+├── configs/
+│   └── config.py
+│
+├── data/
+│   ├── raw_videos/
+│   ├── processed_videos/
+│   └── outputs/
+│
+├── src/
+│   ├── detection/
+│   ├── tracking/
+│   ├── ball_tracking/
+│   ├── analysis/
+│   ├── preprocessing/
+│   └── visualization/
+│
+├── main.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+
+
+
+# Setup Instructions
+
+## 1️⃣ Clone Repository
+
+
+git clone https://github.com/yourusername/shot-classification-system.git
+cd shot-classification-system
+
+
+-
+
+## 2️⃣ Create Virtual Environment
+
+### Windows
+python -m venv myenv
+## Activate Virtual Environment
+
+### Windows
+myenv\Scripts\activate
+### Mac/Linux
+source myenv/bin/activate
+
+## Install Requirements
+pip install -r requirements.txt
+
+# Requirement File
+
+Generate requirement file using:
+
+pip freeze > requirements.txt
+
+# Input Video Setup
+
+Place the input video inside:
+
+data/raw_videos/
+
+
+Example:
+
+
+data/raw_videos/input_sample_video.mp4
+
+# ▶️ Run the Project
+python main.py
+
+# Outputs Generated
+
+## Processed Output Video
+data/processed_videos/output.mp4
+
+## CSV Shot Analytics
+
+data/outputs/shots.csv
+
+Example CSV Output:
+
+| frame | timestamp | player_id | shot_type |
+|---|---|---|---|
+| 31 | 1.24 | 1 | Forehand |
+| 58 | 2.32 | 6 | Serve/Smash |
+| 162 | 6.48 | 2 | Backhand |
+
+
+
+# 🧠 Methodology / Approach
+
+The project follows a modular Computer Vision pipeline architecture.Pretrained YOLOv8 Medium model (yolov8m.pt) from Ultralytics was used for object detection.
+
+## Step 1 — Video Processing
+
+The input gameplay video is processed frame-by-frame using OpenCV.
+
+Frame resizing and optimization techniques are applied to improve performance.
+
+
+
+## Step 2 — Object Detection
+
+YOLOv8 is used to detect:
+- Players
+- Rackets
+- Sports Ball
+
+Detections are filtered using confidence thresholds to reduce false positives.
+
+
+
+## Step 3 — Player Tracking
+
+DeepSORT tracking is implemented to maintain consistent player IDs across frames.
+
+This allows the system to:
+- Track player movement
+- Associate shots with players
+- Maintain identity consistency
+
+
+
+## Step 4 — Ball Tracking
+
+Ball positions are extracted from YOLO detections.
+
+A trajectory history buffer is maintained to visualize:
+- Ball movement
+- Shot direction
+- Ball path patterns
+
+
+
+## Step 5 — Shot Classification
+
+A rule-based shot classification system was implemented using:
+- Ball position
+- Relative player location
+- Ball movement direction
+- Motion heuristics
+
+The system currently identifies:
+- Forehand
+- Backhand
+- Serve / Smash
+
+
+
+## Step 6 — Analytics Generation
+
+Detected shots are exported into structured CSV format containing:
+- Frame Number
+- Timestamp
+- Player ID
+- Shot Type
+
+
+
+# 📊 Challenges Faced
+
+During development several practical challenges were encountered:
+
+## Ball Detection Difficulty
+
+The ball is very small and moves extremely fast, making detection inconsistent in some frames.
+
+
+## False Player Detections
+
+YOLO occasionally detected audience members or background objects as players.
+
+Additional filtering logic was implemented to reduce incorrect tracking.
+
+## Tracking ID Switching
+
+Player IDs occasionally changed during occlusions or fast movements.
+
+DeepSORT parameters were tuned to improve identity consistency.
+
+## Video Writing Issues
+
+OpenCV codec compatibility issues initially caused corrupted output videos.
+
+This was resolved using proper frame resizing and codec configuration.
+
+
+# 🔮 Future Improvements
+
+Given more time and resources, the following improvements could significantly enhance the system:
+
+- Train custom YOLO model specifically for padel gameplay
+- Improve ball tracking robustness
+- Add bounce detection
+- Add shot speed estimation
+- Add player pose estimation
+- Implement deep learning based shot classification
+- Build real-time analytics dashboard
+- Deploy as a web application
+
+
+# Author
+
+Ashmita Timalsina
+
+AI/ML & Backend Development Enthusiast
+
+Focused on building practical AI systems combining:
+- Machine Learning
+- Computer Vision
+- Backend Engineering
+- Real-world AI Applications
+
+---
+
+# Final Note
+
+This project was developed as part of the Layman AI Internship Assignment.
+
+The focus of the implementation was:
+- Practical problem solving
+- Clean modular architecture
+- Real-world Computer Vision workflow
+- Rapid prototyping and experimentation
+
+The system is designed as a meaningful working prototype and foundation for future improvements.

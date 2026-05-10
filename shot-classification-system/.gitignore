@@ -1,0 +1,8 @@
+myenv/
+__pycache__/
+*.pyc
+*.pkl
+*.pt
+*.csv
+*.mp4
+*.avi
